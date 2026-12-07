@@ -73,7 +73,22 @@ print(today.month)
 if today.month == 12:
     advice_image = random.choice(range(1, 25))
     print(f"Image used is anime_{advice_image}.jpg")
-    image = (ImageClip(f"https://johnmapunda.com/static/assets/image/chrismass/chrismass_{advice_image}.jpg").resized(height=1920 - text_height)
+    image_url = f"https://johnmapunda.com/static/assets/image/chrismass/chrismass_{advice_image}.jpg"
+
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36",
+        "Referer": "https://johnmapunda.com/"
+        }
+
+    response_img = requests.get(image_url, headers=headers, timeout=30)
+    response_img.raise_for_status()
+
+    image_path = f"temp_chrismass_{advice_image}.jpg"
+
+    with open(image_path, "wb") as f:
+        f.write(response_img.content)
+
+    image = (ImageClip(image_path).resized(height=1920 - text_height)
              .with_position(("center", "bottom"))
              .with_duration(10))
 elif today.month != 12:

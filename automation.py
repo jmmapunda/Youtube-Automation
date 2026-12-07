@@ -10,7 +10,7 @@ from groq import Groq
 from google import genai
 import json
 
-# load_dotenv()
+load_dotenv()
 # client_id_youtube = os.getenv('client_id_youtube')
 # client_secret_youtube = os.getenv('client_secret_youtube')
 # YOUTUBE_REFRESH_TOKEN = os.getenv('YOUTUBE_REFRESH_TOKEN')
